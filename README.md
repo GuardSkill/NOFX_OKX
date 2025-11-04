@@ -79,7 +79,7 @@ Join our Telegram developer community to discuss, share ideas, and get support:
 
 ### 🚀 Multi-Exchange Support!
 
-NOFX now supports **three major exchanges**: Binance, Hyperliquid, and Aster DEX!
+NOFX now supports **four major exchanges**: Binance, OKX, Hyperliquid, and Aster DEX!
 
 #### **Hyperliquid Exchange**
 
@@ -94,7 +94,7 @@ A high-performance decentralized perpetual futures exchange!
 
 **New Workflow:**
 1. **Configure AI Models**: Add your DeepSeek/Qwen API keys through the web interface
-2. **Configure Exchanges**: Set up Binance/Hyperliquid API credentials
+2. **Configure Exchanges**: Set up Binance/OKX/Hyperliquid/Aster API credentials
 3. **Create Traders**: Combine any AI model with any exchange to create custom traders
 4. **Monitor & Control**: Start/stop traders and monitor performance in real-time
 
@@ -469,7 +469,7 @@ Open your browser and visit: **🌐 http://localhost:3000**
 
 #### **Step 2: Configure Exchanges**  
 1. Click "交易所配置" button
-2. Enable Binance or Hyperliquid (or both)
+2. Enable Binance, OKX, Hyperliquid or Aster
 3. Enter your API credentials
 4. Save configuration
 
@@ -530,6 +530,50 @@ Open your browser and visit: **🌐 http://localhost:3000**
 - Set `hyperliquid_testnet: false` for mainnet (or `true` for testnet)
 
 **⚠️ Security Warning**: Never share your private key! Use a dedicated wallet for trading, not your main wallet.
+
+---
+
+#### 🟥 Alternative: Using OKX Exchange
+
+**NOFX now supports OKX** – a top-tier centralized exchange with deep liquidity and robust risk controls.
+
+**Step 1**: Create an OKX API key
+
+1. Log into [OKX](https://www.okx.com/) and navigate to **API > Create V5 API Key**
+2. Choose *Trade* permissions and enable *Derivatives*
+3. Save the generated **API Key**, **Secret Key**, and **Passphrase** (the passphrase is required!)
+4. (Optional) Enable *Simulated Trading* in OKX and toggle **Testnet** in the NOFX exchange configuration modal
+
+**Step 2**: ~~Configure `config.json` for OKX~~ *Configure through web interface*
+
+```json
+{
+  "traders": [
+    {
+      "id": "okx_trader",
+      "name": "My OKX Trader",
+      "enabled": true,
+      "ai_model": "deepseek",
+      "exchange": "okx",
+      "okx_api_key": "your_okx_api_key",
+      "okx_secret_key": "your_okx_secret_key",
+      "okx_passphrase": "your_okx_passphrase",
+      "deepseek_key": "sk-xxxxxxxxxxxxx",
+      "initial_balance": 1000.0,
+      "scan_interval_minutes": 3
+    }
+  ],
+  "use_default_coins": true,
+  "api_server_port": 8080
+}
+```
+
+**Key Differences from Binance Config:**
+- Replace `binance_api_key` + `binance_secret_key` with the three OKX fields: `okx_api_key`, `okx_secret_key`, `okx_passphrase`
+- Add `"exchange": "okx"` to route orders to OKX perpetual swaps
+- Enable the **Testnet** toggle (UI) or set `okx_testnet: true` in config.json to use OKX simulated trading
+
+**⚠️ Security Warning**: Store your OKX API keys securely. Use IP whitelists and the lowest required permissions.
 
 ---
 
@@ -654,9 +698,13 @@ For running multiple AI traders competing against each other:
 | `name` | Display name | `"My AI Trader"` | ✅ Yes |
 | `enabled` | Whether this trader is enabled<br>Set to `false` to skip startup | `true` or `false` | ✅ Yes |
 | `ai_model` | AI provider to use | `"deepseek"` or `"qwen"` or `"custom"` | ✅ Yes |
-| `exchange` | Exchange to use | `"binance"` or `"hyperliquid"` or `"aster"` | ✅ Yes |
+| `exchange` | Exchange to use | `"binance"` or `"okx"` or `"hyperliquid"` or `"aster"` | ✅ Yes |
 | `binance_api_key` | Binance API key | `"abc123..."` | Required when using Binance |
 | `binance_secret_key` | Binance Secret key | `"xyz789..."` | Required when using Binance |
+| `okx_api_key` | OKX API key | `"abc123..."` | Required when using OKX |
+| `okx_secret_key` | OKX Secret key | `"xyz789..."` | Required when using OKX |
+| `okx_passphrase` | OKX API passphrase | `"myPassphrase"` | Required when using OKX |
+| `okx_testnet` | Use OKX simulated trading | `true` or `false` | ❌ No (defaults to false) |
 | `hyperliquid_private_key` | Hyperliquid private key<br>⚠️ Remove `0x` prefix | `"your_key..."` | Required when using Hyperliquid |
 | `hyperliquid_wallet_addr` | Hyperliquid wallet address | `"0xabc..."` | Required when using Hyperliquid |
 | `hyperliquid_testnet` | Use testnet | `true` or `false` | ❌ No (defaults to false) |

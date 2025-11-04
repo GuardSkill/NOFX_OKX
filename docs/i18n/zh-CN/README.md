@@ -81,7 +81,7 @@
 
 ### 🚀 多交易所支持！
 
-NOFX现已支持**三大交易所**：Binance、Hyperliquid和Aster DEX！
+NOFX现已支持**四大交易所**：Binance、OKX、Hyperliquid和Aster DEX！
 
 #### **Hyperliquid交易所**
 
@@ -525,6 +525,50 @@ cp config.example.jsonc config.json
 
 ---
 
+#### 🟥 备选：使用 OKX 交易所
+
+**NOFX现已支持 OKX** —— 顶级中心化衍生品交易所，具备深度流动性与完善的风控体系。想要在 OKX 上运行 NOFX：
+
+**步骤1**：创建 OKX API Key
+
+1. 登录 [OKX](https://www.okx.com/)，进入 **API > 创建 V5 API 密钥**
+2. 选择「交易」权限并勾选「永续/合约」权限
+3. 妥善保存生成的 **API Key**、**Secret Key** 和 **Passphrase（口令）**
+4. （可选）如需使用 OKX 模拟盘，请在 OKX 后台开启「模拟交易」，并在 NOFX 交易所配置界面勾选 **测试网** 开关
+
+~~**步骤2**：为 OKX 配置 `config.json`~~ *通过 Web 界面配置*
+
+```json
+{
+  "traders": [
+    {
+      "id": "okx_trader",
+      "name": "我的 OKX 交易员",
+      "enabled": true,
+      "ai_model": "deepseek",
+      "exchange": "okx",
+      "okx_api_key": "your_okx_api_key",
+      "okx_secret_key": "your_okx_secret_key",
+      "okx_passphrase": "your_okx_passphrase",
+      "deepseek_key": "sk-xxxxxxxxxxxxx",
+      "initial_balance": 1000.0,
+      "scan_interval_minutes": 3
+    }
+  ],
+  "use_default_coins": true,
+  "api_server_port": 8080
+}
+```
+
+**与 Binance 配置的关键区别：**
+- 使用 `okx_api_key`、`okx_secret_key`、`okx_passphrase` 三个字段替换 Binance 的 API 配置
+- 设置 `"exchange": "okx"` 将交易切换到 OKX 永续合约
+- 通过界面开启 **测试网**（或在 config.json 中设置 `okx_testnet: true`）即可使用 OKX 模拟盘
+
+**⚠️ 安全提示**：请开启 IP 白名单、最小权限，并妥善保存 OKX API 凭证。
+
+---
+
 #### 🔶 备选：使用Aster DEX交易所
 
 **NOFX也支持Aster DEX** - 兼容Binance的去中心化永续期货交易所！
@@ -644,9 +688,13 @@ cp config.example.jsonc config.json
 | `name` | 显示名称 | `"我的AI交易员"` | ✅ 是 |
 | `enabled` | 是否启用此trader<br>设为`false`可跳过启动 | `true` 或 `false` | ✅ 是 |
 | `ai_model` | 使用的AI提供商 | `"deepseek"` 或 `"qwen"` 或 `"custom"` | ✅ 是 |
-| `exchange` | 使用的交易所 | `"binance"` 或 `"hyperliquid"` 或 `"aster"` | ✅ 是 |
+| `exchange` | 使用的交易所 | `"binance"` 或 `"okx"` 或 `"hyperliquid"` 或 `"aster"` | ✅ 是 |
 | `binance_api_key` | 币安API密钥 | `"abc123..."` | 使用Binance时必填 |
 | `binance_secret_key` | 币安Secret密钥 | `"xyz789..."` | 使用Binance时必填 |
+| `okx_api_key` | OKX API密钥 | `"abc123..."` | 使用OKX时必填 |
+| `okx_secret_key` | OKX Secret密钥 | `"xyz789..."` | 使用OKX时必填 |
+| `okx_passphrase` | OKX API口令 | `"myPassphrase"` | 使用OKX时必填 |
+| `okx_testnet` | 是否使用OKX模拟盘 | `true` 或 `false` | ❌ 否（默认false） |
 | `hyperliquid_private_key` | Hyperliquid私钥<br>⚠️ 去掉`0x`前缀 | `"your_key..."` | 使用Hyperliquid时必填 |
 | `hyperliquid_wallet_addr` | Hyperliquid钱包地址 | `"0xabc..."` | 使用Hyperliquid时必填 |
 | `hyperliquid_testnet` | 是否使用测试网 | `true` 或 `false` | ❌ 否（默认false） |
